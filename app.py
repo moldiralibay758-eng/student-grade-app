@@ -2,7 +2,6 @@
 import streamlit as st
 import pandas as pd
 
-# Настройки страницы
 st.set_page_config(
     page_title="Smart Budget",
     page_icon="💰",
@@ -13,25 +12,55 @@ st.set_page_config(
 st.markdown("""
 <style>
 .stApp {
-    background-color: #F3F6FC;
+    background: linear-gradient(135deg, #DCE6F5, #EAF0F8, #D5E2F2);
 }
+
 h1 {
-    color: #243B64;
+    color: #172F50;
     text-align: center;
+    font-weight: bold;
 }
+
 h2, h3 {
     color: #243B64;
 }
+
+p, label {
+    color: #263B57;
+}
+
 div[data-testid="stMetric"] {
-    background: white;
+    background-color: #FFFFFF;
     padding: 20px;
     border-radius: 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 12px rgba(30,60,100,0.12);
 }
+
+div.stButton > button {
+    background-color: #315B91;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    height: 45px;
+    font-weight: bold;
+}
+
+div.stButton > button:hover {
+    background-color: #1E416D;
+    color: white;
+}
+
+div[data-testid="stNumberInput"] input,
+div[data-testid="stTextInput"] input {
+    background-color: white;
+    color: #172F50;
+    border-radius: 8px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# Заголовок
+# Басты бет
 st.title("💰 SMART BUDGET")
 st.markdown(
     "<h3 style='text-align:center;'>Жеке қаржыны басқару жүйесі</h3>",
@@ -39,14 +68,13 @@ st.markdown(
 )
 
 st.write("Кірістеріңіз бен шығындарыңызды бақылап, ақша жинауды жоспарлаңыз.")
-
 st.divider()
 
-# Пользователь
+# Пайдаланушы
 st.subheader("👤 Пайдаланушы туралы")
 name = st.text_input("Атыңызды енгізіңіз")
 
-# Доход
+# Табыс
 st.subheader("💵 Айлық табыс")
 income = st.number_input(
     "Жалпы табыс (₸)",
@@ -55,7 +83,7 @@ income = st.number_input(
     step=5000
 )
 
-# Расходы
+# Шығындар
 st.subheader("🛒 Айлық шығындар")
 
 col1, col2 = st.columns(2)
@@ -70,7 +98,7 @@ with col2:
     entertainment = st.number_input("🎬 Демалыс (₸)", min_value=0, value=15000, step=5000)
     other = st.number_input("📦 Басқа шығындар (₸)", min_value=0, value=10000, step=5000)
 
-# Цель накопления
+# Жинақ мақсаты
 st.subheader("🎯 Жинақ мақсаты")
 
 goal = st.number_input(
@@ -80,7 +108,7 @@ goal = st.number_input(
     step=10000
 )
 
-# Кнопка
+# Есептеу
 if st.button("📊 Бюджетті есептеу", use_container_width=True):
 
     if not name.strip():
@@ -96,7 +124,7 @@ if st.button("📊 Бюджетті есептеу", use_container_width=True):
             "Сауда": shopping,
             "Коммуналдық төлемдер": utilities,
             "Демалыс": entertainment,
-            "Басқа шығындар": other
+            "Басқа": other
         }
 
         total_expense = sum(expenses.values())
@@ -108,7 +136,7 @@ if st.button("📊 Бюджетті есептеу", use_container_width=True):
         st.divider()
         st.header(f"📋 {name}, сіздің қаржылық есебіңіз")
 
-        # Негізгі көрсеткіштер
+        # Көрсеткіштер
         c1, c2, c3 = st.columns(3)
 
         c1.metric("💵 Жалпы табыс", f"{income:,.0f} ₸")
@@ -134,10 +162,10 @@ if st.button("📊 Бюджетті есептеу", use_container_width=True):
                 chart_data,
                 x="Санат",
                 y="Сома",
-                color="#4A90E2"
+                color="#315B91"
             )
 
-        # Нәтиже
+        # Қаржылық жағдай
         st.subheader("📈 Қаржылық жағдай")
 
         if balance < 0:
@@ -172,7 +200,7 @@ if st.button("📊 Бюджетті есептеу", use_container_width=True):
 
         st.write("📌 Ақша жинау үшін ай сайын табыстың кемінде 10%-ын бөліп отырыңыз.")
 
-        # Толық ақпарат
+        # Толық шығындар
         with st.expander("📂 Барлық шығындарды көру"):
             for category, amount in expenses.items():
                 st.write(f"**{category}:** {amount:,.0f} ₸")

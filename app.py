@@ -1,41 +1,37 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Студент үлгерімі",
-    page_icon="📚"
+    page_title="Жеке бюджет калькуляторы",
+    page_icon="💰"
 )
 
-st.title("Студенттің орташа бағасын есептеу")
-st.write("Үш пән бойынша бағаларыңызды енгізіңіз.")
+st.title("Айлық бюджет және жинақ калькуляторы")
+st.write("Айлық табысыңыз бен негізгі шығындарыңызды енгізіңіз.")
 
-name = st.text_input("Студенттің аты-жөні")
+user_name = st.text_input("Атыңыз")
+income = st.number_input("Айлық табыс (теңге)", min_value=0, value=250000, step=5000)
+food_expense = st.number_input("Тамақ және күнделікті шығындар (теңге)", min_value=0, value=80000, step=5000)
+transport_expense = st.number_input("Көлік және байланыс шығындары (теңге)", min_value=0, value=30000, step=5000)
+other_expense = st.number_input("Басқа шығындар (теңге)", min_value=0, value=40000, step=5000)
 
-math_grade = st.number_input(
-    "Математика бағасы", min_value=0, max_value=100, value=0
-)
-
-python_grade = st.number_input(
-    "Python бағасы", min_value=0, max_value=100, value=0
-)
-
-web_grade = st.number_input(
-    "Web бағдарламалау бағасы", min_value=0, max_value=100, value=0
-)
-
-if st.button("Орташа балды есептеу"):
-    if name.strip() == "":
-        st.warning("Аты-жөніңізді енгізіңіз.")
+if st.button("Бюджетті есептеу"):
+    if user_name.strip() == "":
+        st.warning("Атыңызды енгізіңіз.")
+    elif income == 0:
+        st.warning("Айлық табыс сомасын енгізіңіз.")
     else:
-        average = (math_grade + python_grade + web_grade) / 3
+        total_expense = food_expense + transport_expense + other_expense
+        balance = income - total_expense
+        savings_percent = (balance / income) * 100
 
-        st.subheader(f"Нәтиже: {name}")
-        st.metric("Орташа балл", f"{average:.2f}")
+        st.subheader(f"Қаржылық есеп: {user_name}")
+        st.metric("Қалған қаражат (жинақ)", f"{balance:,.0f} ₸", f"{savings_percent:.1f}% табыстан")
 
-        if average >= 85:
-            st.success("Өте жақсы нәтиже!")
-        elif average >= 70:
-            st.info("Жақсы нәтиже!")
-        elif average >= 50:
-            st.warning("Қанағаттанарлық нәтиже.")
+        if savings_percent >= 30:
+            st.success("Керемет! Табысыңыздың 30%-дан астамын жинақтай аласыз.")
+        elif savings_percent >= 10:
+            st.info("Жақсы нәтиже! Тұрақты қаржылық қор жинауға мүмкіндік бар.")
+        elif balance >= 0:
+            st.warning("Қалдық өте аз. Шығындарды оңтайландыру ұсынылады.")
         else:
-            st.error("Үлгерімді жақсарту қажет.")
+            st.error(f"Шығын табыстан {abs(balance):,.0f} ₸ артық! Бюджетті қайта қараңыз.")
